@@ -1,0 +1,280 @@
+{
+  "kind": "build_request",
+  "title": "Roshan Furniture Installation (Mumbai) website with online booking, CTAs, and local SEO",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a clean, professional, modern, mobile-first marketing website for “Roshan Furniture Installation” (Owner: Roshan Sharma) that clearly communicates the service area (Mumbai, India) and drives customers to book furniture installation services online.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a professional and modern website for a Furniture Installation Service business based in Mumbai, India."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Website is fully responsive (mobile, tablet, desktop) with consistent spacing/typography",
+        "Business name and owner name appear in appropriate locations (header/footer/about)",
+        "Service area messaging clearly states Mumbai, India"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Apply a coherent visual theme (colors, typography, UI style, section layout) suitable for a modern home-services business; enforce it consistently across all pages/sections. Do not use a blue+purple palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a professional and modern website...",
+          "Clean and modern design"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Consistent theme applied across buttons, headings, cards, and forms",
+        "Theme uses a non-blue+purple primary palette",
+        "Overall look and feel is modern and professional"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a clear landing-page structure with strong calls-to-action, including the exact CTA text: “Book Your Installation Today – Fast & Professional Service”. Include prominent “Book Now”, “WhatsApp”, and “Call Now” actions above the fold and repeated near the booking section.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Add strong call-to-action like:\n“Book Your Installation Today – Fast & Professional Service”",
+          "WhatsApp Chat Button",
+          "Call Now button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The CTA sentence appears verbatim on the page",
+        "Primary CTA buttons are visible above the fold on mobile and desktop",
+        "User can reach the booking form within 1 click from the hero section"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a “Services” section listing the provided services: Bed Installation, Wardrobe Installation, Modular Kitchen Installation, TV Unit Installation, Office Furniture Setup, Dismantling & Reinstallation. Each service should have a short English description and a clear pathway to select it in the booking flow.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Main Services:\n- Bed Installation\n- Wardrobe Installation\n- Modular Kitchen Installation\n- TV Unit Installation\n- Office Furniture Setup\n- Dismantling & Reinstallation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All six services are displayed on the website",
+        "Each service has a brief description (English)",
+        "Booking form includes these services as the selectable “Service Type” options"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement an online booking form that collects: Name, Phone, Address, Service Type, Preferred Date & Time. Ensure the form is usable on mobile and includes clear validation messages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Online Booking Form (Name, Phone, Address, Service Type, Preferred Date & Time)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes all required fields exactly: Name, Phone, Address, Service Type, Preferred Date & Time",
+        "Client-side validation prevents submitting empty required fields",
+        "Validation messages are clear and in English"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Enforce a strict 24-hour advance booking notice: prevent submission when the selected preferred date/time is less than 24 hours from the user’s current time, and show an explicit error message explaining the requirement.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "24-hour advance booking notice"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If preferred date/time is < 24 hours from now, user cannot submit and sees an error message",
+        "If preferred date/time is >= 24 hours, user can submit",
+        "Server-side validation also rejects bookings that violate the 24-hour rule"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create backend support to store booking requests in the Motoko canister (single-actor). Persist bookings so they remain available across refreshes, and expose APIs to create a booking and (admin/internal) list recent bookings for verification/testing.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Customers can directly book furniture installation services online."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a createBooking method that accepts the booking fields",
+        "Backend persists created bookings in stable memory during runtime (no ephemeral-only storage)",
+        "Backend exposes a listBookings method (non-public UI is fine) to verify stored bookings exist"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Connect the frontend booking form to the backend booking API using React Query; on success show a confirmation state and on failure show a readable error. Do not require third-party integrations (email/SMS).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Customers can directly book furniture installation services online."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Submitting the form calls the backend and shows loading state",
+        "On success: user sees a confirmation message and form resets or is clearly completed",
+        "On failure: user sees an error message and can retry"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add a WhatsApp chat button that opens WhatsApp with a prefilled message asking for furniture installation in Mumbai. Also add a “Call Now” button that triggers a phone call on mobile (tel: link). Both contact values must be easy to edit in one place without changing multiple components.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "WhatsApp Chat Button",
+          "Call Now button",
+          "Service Area: Mumbai"
+        ]
+      },
+      "acceptanceCriteria": [
+        "WhatsApp button opens wa.me / WhatsApp deep link with a prefilled English message",
+        "Call Now button uses a tel: link",
+        "Phone/WhatsApp number is configured via a single constant/config location"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add a “Pricing” section that displays starting prices (in INR) for each main service and a clear note that final pricing depends on job complexity and site conditions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Pricing Section (Starting price display)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Pricing section is visible and includes “Starting from ₹…” style pricing for services",
+        "There is a clear disclaimer that final price may vary",
+        "Pricing is readable on mobile without horizontal scrolling"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add a “Customer Reviews” section with at least 3 testimonial cards (static content is acceptable) appropriate for a Mumbai furniture installation service, including reviewer name and a short review in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Customer Reviews Section"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 3 reviews are displayed",
+        "Each review shows a name and review text in English",
+        "Section layout is responsive and visually consistent with the site theme"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Implement SEO fundamentals for the keyword “Furniture Installation in Mumbai”: set appropriate HTML title, meta description, headings, and on-page copy; include local service area references (Mumbai) and add basic structured data (LocalBusiness) where feasible.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "SEO optimized for “Furniture Installation in Mumbai”",
+          "Service Area: Mumbai"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Page <title> and meta description include the phrase “Furniture Installation in Mumbai” (or close variant)",
+        "H1/H2 headings and page content reference Mumbai and the main service offering",
+        "Structured data for a LocalBusiness is present (JSON-LD) with business name and area served (Mumbai)"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add professional-looking images of furniture installation work as static assets and use them in key sections (hero/services/testimonials) without routing images through the backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Add professional images of furniture installation work."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced in the UI",
+        "Images are optimized for web display (reasonable dimensions, not enormous originals)",
+        "No backend endpoints are used to serve images"
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not edit any files under the immutable frontend paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Do not add third-party authentication; only Internet Identity is allowed (and not required for this marketing/booking flow)."
+  ],
+  "nonGoals": [
+    "Online payments/checkout for bookings",
+    "Real-time chat or WebSocket-based features",
+    "Email/SMS notifications via external providers",
+    "Admin dashboard with authentication/roles (beyond a simple internal verification endpoint for bookings)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Wide hero photo-style image of a carpenter/furniture installer assembling furniture in a modern Mumbai apartment (hero-installation.dim_1600x900.png)",
+      "Square photo-style image of wardrobe installation in progress with tools visible (service-wardrobe.dim_1024x1024.png)",
+      "Square photo-style image of modular kitchen installation scene with cabinets being aligned (service-kitchen.dim_1024x1024.png)",
+      "Wide photo-style image of a neat finished bedroom setup (bed + wardrobe) with warm lighting (gallery-finished-room.dim_1600x900.png)",
+      "Small simple mono/2-tone tool icon (screwdriver + wrench) in a clean modern style (logo-mark.dim_512x512.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for all user-facing website copy"
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

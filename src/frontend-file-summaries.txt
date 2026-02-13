@@ -1,0 +1,20 @@
+{
+  "frontend/src/App.tsx": "Main application component that orchestrates the single-page layout with header, hero, about, services, pricing, reviews, booking sections, and footer with toast notifications.",
+  "frontend/src/config/services.ts": "Centralized configuration for all six furniture installation services including names, descriptions, starting prices, and icons.",
+  "frontend/src/config/contact.ts": "Single source of truth for contact information including phone, WhatsApp number, business details, and helper functions for generating contact links.",
+  "frontend/src/components/layout/SiteHeader.tsx": "Sticky header component with logo, navigation menu, and prominent CTA buttons for booking, WhatsApp, and phone calls with mobile-responsive menu.",
+  "frontend/src/components/layout/SiteFooter.tsx": "Footer component displaying business information, owner name, quick links, contact details, social media icons, and attribution with UTM tracking.",
+  "frontend/src/components/sections/HeroSection.tsx": "Above-the-fold hero section with background image, H1 heading targeting \"Furniture Installation in Mumbai\", exact CTA text, and prominent action buttons.",
+  "frontend/src/components/sections/AboutSection.tsx": "Trust-building section highlighting business strengths with owner name, service area, and four key value propositions in card layout.",
+  "frontend/src/components/sections/ServicesSection.tsx": "Displays all six services in responsive card grid with descriptions, images, starting prices, and direct booking links with service pre-selection.",
+  "frontend/src/components/sections/PricingSection.tsx": "Transparent pricing display showing starting rates for each service with clear disclaimer about final pricing variations.",
+  "frontend/src/components/sections/ReviewsSection.tsx": "Customer testimonials section with three static reviews from Mumbai customers and a gallery image of completed work.",
+  "frontend/src/components/sections/BookingSection.tsx": "Booking section wrapper containing the form and repeated contact action buttons for easy access.",
+  "frontend/src/components/ContactActions.tsx": "Reusable component rendering WhatsApp and Call Now buttons using centralized contact configuration.",
+  "frontend/src/components/booking/BookingForm.tsx": "Complete booking form with all required fields, client-side validation, 24-hour advance booking enforcement, loading states, and success/error handling.",
+  "frontend/src/components/booking/timeUtils.ts": "Utility functions for validating booking date/time against 24-hour advance requirement and converting to backend Time format.",
+  "frontend/src/hooks/useSubmitBooking.ts": "React Query mutation hook for submitting booking requests to the backend with proper error handling and cache invalidation.",
+  "frontend/src/index.css": "Global styles with warm neutral and green accent OKLCH color system (avoiding blue/purple), typography scale, and responsive design tokens for light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme with custom fonts, colors mapped to OKLCH variables, border radius, shadows, and animations.",
+  "frontend/index.html": "HTML entry point with SEO-optimized title, meta description targeting \"Furniture Installation in Mumbai\", and LocalBusiness structured data for local search."
+}

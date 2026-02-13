@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Professional, modern, mobile-friendly marketing website for Roshan Furniture Installation (Mumbai) with online booking, service info, pricing, reviews, and strong CTAs; optimized for local SEO and includes WhatsApp/call contact actions.",
+  "architectural_notes": [
+    "Service area limited to Mumbai, India; content and CTAs should target local customers.",
+    "Booking must enforce a minimum 24-hour lead time before preferred appointment slot.",
+    "Primary SEO focus keyword: “Furniture Installation in Mumbai” (plus related local signals)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Wide hero photo-style image of a carpenter/furniture installer assembling furniture in a modern Mumbai apartment (hero-installation.dim_1600x900.png)\n- Square photo-style image of wardrobe installation in progress with tools visible (service-wardrobe.dim_1024x1024.png)\n- Square photo-style image of modular kitchen installation scene with cabinets being aligned (service-kitchen.dim_1024x1024.png)\n- Wide photo-style image of a neat finished bedroom setup (bed + wardrobe) with warm lighting (gallery-finished-room.dim_1600x900.png)\n- Small simple mono/2-tone tool icon (screwdriver + wrench) in a clean modern style (logo-mark.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-clean-professional-modern-mobile-first-marketing-website-for-roshan-furniture-installation-owner-roshan-sharma-that-clearly-communicates-the-service-area-mumbai-india-and-drives-customers-to-book-furniture-installation-services-online",
+      "title": "Create a clean, professional, modern, mobile-first marketing website for “Roshan Furniture Installation” (Owner: Roshan Sharma) that clearly communicates the service area (Mumbai, India) and drives customers to book furniture installation services online.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-visual-theme-colors-typography-ui-style-section-layout-suitable-for-a-modern-home-services-business-enforce-it-consistently-across-all-pages-sections-do-not-use-a-blue-purple-palette",
+      "title": "Apply a coherent visual theme (colors, typography, UI style, section layout) suitable for a modern home-services business; enforce it consistently across all pages/sections. Do not use a blue+purple palette.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-clear-landing-page-structure-with-strong-calls-to-action-including-the-exact-cta-text-book-your-installation-today-fast-professional-service-include-prominent-book-now-whatsapp-and-call-now-actions-above-the-fold-and-repeated-near-the-booking-section",
+      "title": "Implement a clear landing-page structure with strong calls-to-action, including the exact CTA text: “Book Your Installation Today – Fast & Professional Service”. Include prominent “Book Now”, “WhatsApp”, and “Call Now” actions above the fold and repeated near the booking section.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-services-section-listing-the-provided-services-bed-installation-wardrobe-installation-modular-kitchen-installation-tv-unit-installation-office-furniture-setup-dismantling-reinstallation-each-service-should-have-a-short-english-description-and-a-clear-pathway-to-select-it-in-the-booking-flow",
+      "title": "Add a “Services” section listing the provided services: Bed Installation, Wardrobe Installation, Modular Kitchen Installation, TV Unit Installation, Office Furniture Setup, Dismantling & Reinstallation. Each service should have a short English description and a clear pathway to select it in the booking flow.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-online-booking-form-that-collects-name-phone-address-service-type-preferred-date-time-ensure-the-form-is-usable-on-mobile-and-includes-clear-validation-messages",
+      "title": "Implement an online booking form that collects: Name, Phone, Address, Service Type, Preferred Date & Time. Ensure the form is usable on mobile and includes clear validation messages.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enforce-a-strict-24-hour-advance-booking-notice-prevent-submission-when-the-selected-preferred-date-time-is-less-than-24-hours-from-the-user-s-current-time-and-show-an-explicit-error-message-explaining-the-requirement",
+      "title": "Enforce a strict 24-hour advance booking notice: prevent submission when the selected preferred date/time is less than 24 hours from the user’s current time, and show an explicit error message explaining the requirement.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-connect-the-frontend-booking-form-to-the-backend-booking-api-using-react-query-on-success-show-a-confirmation-state-and-on-failure-show-a-readable-error-do-not-require-third-party-integrations-email-sms",
+      "title": "Connect the frontend booking form to the backend booking API using React Query; on success show a confirmation state and on failure show a readable error. Do not require third-party integrations (email/SMS).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-whatsapp-chat-button-that-opens-whatsapp-with-a-prefilled-message-asking-for-furniture-installation-in-mumbai-also-add-a-call-now-button-that-triggers-a-phone-call-on-mobile-tel-link-both-contact-values-must-be-easy-to-edit-in-one-place-without-changing-multiple-components",
+      "title": "Add a WhatsApp chat button that opens WhatsApp with a prefilled message asking for furniture installation in Mumbai. Also add a “Call Now” button that triggers a phone call on mobile (tel: link). Both contact values must be easy to edit in one place without changing multiple components.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-pricing-section-that-displays-starting-prices-in-inr-for-each-main-service-and-a-clear-note-that-final-pricing-depends-on-job-complexity-and-site-conditions",
+      "title": "Add a “Pricing” section that displays starting prices (in INR) for each main service and a clear note that final pricing depends on job complexity and site conditions.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-customer-reviews-section-with-at-least-3-testimonial-cards-static-content-is-acceptable-appropriate-for-a-mumbai-furniture-installation-service-including-reviewer-name-and-a-short-review-in-english",
+      "title": "Add a “Customer Reviews” section with at least 3 testimonial cards (static content is acceptable) appropriate for a Mumbai furniture installation service, including reviewer name and a short review in English.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-seo-fundamentals-for-the-keyword-furniture-installation-in-mumbai-set-appropriate-html-title-meta-description-headings-and-on-page-copy-include-local-service-area-references-mumbai-and-add-basic-structured-data-localbusiness-where-feasible",
+      "title": "Implement SEO fundamentals for the keyword “Furniture Installation in Mumbai”: set appropriate HTML title, meta description, headings, and on-page copy; include local service area references (Mumbai) and add basic structured data (LocalBusiness) where feasible.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-professional-looking-images-of-furniture-installation-work-as-static-assets-and-use-them-in-key-sections-hero-services-testimonials-without-routing-images-through-the-backend",
+      "title": "Add professional-looking images of furniture installation work as static assets and use them in key sections (hero/services/testimonials) without routing images through the backend.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create clean, modern, professional website design for Roshan Furniture Installation (Mumbai)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement mobile-friendly/responsive layout",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add online booking form (Name, Phone, Address, Service Type, Preferred Date & Time)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Enforce 24-hour advance booking notice on booking flow",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add WhatsApp chat button for quick customer contact",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add Call Now button for direct phone calls",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Create services section (Bed, Wardrobe, Modular Kitchen, TV Unit, Office Setup, Dismantling & Reinstallation)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add customer reviews/testimonials section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add pricing section with starting price display",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "SEO optimization targeting keyword “Furniture Installation in Mumbai” and local service area messaging (Mumbai)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Create backend support to store booking requests in the Motoko canister (single-actor). Persist bookings so they remain available across refreshes, and expose APIs to create a booking and (admin/internal) list recent bookings for verification/testing.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Roshan Furniture Installation Website",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

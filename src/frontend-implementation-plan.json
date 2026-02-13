@@ -1,0 +1,334 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Roshan Furniture Installation (Mumbai) marketing site with booking + SEO",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a modern, mobile-first single-page marketing site for Roshan Furniture Installation (Mumbai) that drives online bookings.",
+      "acceptanceCriteria": [
+        "Website is fully responsive (mobile, tablet, desktop) with consistent spacing/typography",
+        "Business name and owner name appear in appropriate locations (header/footer/about)",
+        "Service area messaging clearly states Mumbai, India"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main single-page marketing layout (header, hero, services, pricing, reviews, booking, footer) with prominent Mumbai, India service-area messaging and business/owner name placement; ensure mobile-first responsive structure. Use shadcn-ui components (e.g., Card, Button, Input, Textarea, Select) to keep UI consistent. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/AboutSection.tsx",
+          "operation": "create",
+          "description": "Add an About/Trust section including “Roshan Furniture Installation” and “Owner: Roshan Sharma” with Mumbai-focused copy; designed to be responsive and consistent with the global theme. Use shadcn-ui components for layout and typography. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "create",
+          "description": "Create a compact, sticky (mobile-friendly) header with brand name and primary actions (Book Now / WhatsApp / Call Now) and service area reference (Mumbai). Use shadcn-ui Button for actions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteFooter.tsx",
+          "operation": "create",
+          "description": "Create a footer with business name, owner name, service area (Mumbai, India), and quick links to sections (Services, Pricing, Reviews, Booking). Use shadcn-ui components where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles entry point imported by frontend/src/main.tsx; set base typography, spacing rhythm, and section defaults to support a clean, modern, mobile-first marketing look (without introducing new global stylesheet paths)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Apply a consistent modern home-services visual theme across the site, explicitly avoiding a blue+purple primary palette.",
+      "acceptanceCriteria": [
+        "Consistent theme applied across buttons, headings, cards, and forms",
+        "Theme uses a non-blue+purple primary palette",
+        "Overall look and feel is modern and professional"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define CSS variables used by Tailwind/shadcn theme tokens (primary/secondary/accent/etc.) using a non-blue+purple primary palette (e.g., warm neutrals + green/orange accent), and ensure consistent typography scale and spacing across sections."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust/extend Tailwind theme configuration (if needed) to support the chosen non-blue+purple palette and consistent section spacing/typography utilities used throughout the marketing page."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply the theme consistently across hero, cards, and form elements by standardizing button variants, card styling, and heading hierarchy using shadcn-ui components. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement an above-the-fold hero with strong CTAs including the exact CTA sentence and repeated actions near booking.",
+      "acceptanceCriteria": [
+        "The CTA sentence appears verbatim on the page",
+        "Primary CTA buttons are visible above the fold on mobile and desktop",
+        "User can reach the booking form within 1 click from the hero section"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create a hero section that includes the exact CTA text “Book Your Installation Today – Fast & Professional Service” and places prominent Book Now, WhatsApp, and Call Now actions above the fold (mobile + desktop). Use shadcn-ui Button for CTAs. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire HeroSection into the top of the page and ensure Book Now scrolls/focuses to the booking section in one click (e.g., anchor/scroll-to). Repeat the CTA actions near the booking section."
+        },
+        {
+          "path": "frontend/src/components/sections/BookingSection.tsx",
+          "operation": "create",
+          "description": "Create a booking section wrapper that includes repeated Book Now / WhatsApp / Call Now actions near the form and anchors for 1-click navigation from the hero. Use shadcn-ui components for consistent section layout. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a Services section listing all six services with descriptions and a clear path to select a service in booking.",
+      "acceptanceCriteria": [
+        "All six services are displayed on the website",
+        "Each service has a brief description (English)",
+        "Booking form includes these services as the selectable “Service Type” options"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/config/services.ts",
+          "operation": "create",
+          "description": "Create a single source of truth for the six service types (Bed Installation, Wardrobe Installation, Modular Kitchen Installation, TV Unit Installation, Office Furniture Setup, Dismantling & Reinstallation) including short English descriptions and starting-price fields for reuse across Services/Pricing/Form."
+        },
+        {
+          "path": "frontend/src/components/sections/ServicesSection.tsx",
+          "operation": "create",
+          "description": "Render the six services as responsive cards with short English descriptions and a clear “Select / Book this service” action that preselects the service in the booking form (or scrolls to booking with the selection applied). Use shadcn-ui Card/Button components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/booking/BookingForm.tsx",
+          "operation": "create",
+          "description": "Implement the booking form UI and include the service list as the “Service Type” options sourced from frontend/src/config/services.ts. Use shadcn-ui form inputs/select where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ServicesSection into the page and connect its service selection action to the booking section/form state (so users can select a service as part of the booking flow)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement a mobile-friendly booking form collecting Name, Phone, Address, Service Type, Preferred Date & Time with clear validation.",
+      "acceptanceCriteria": [
+        "Form includes all required fields exactly: Name, Phone, Address, Service Type, Preferred Date & Time",
+        "Client-side validation prevents submitting empty required fields",
+        "Validation messages are clear and in English"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/booking/BookingForm.tsx",
+          "operation": "modify",
+          "description": "Add required fields exactly (Name, Phone, Address, Service Type, Preferred Date & Time) with client-side validation and clear inline error messages; ensure mobile usability (input types, spacing, focus states). Use shadcn-ui Input/Textarea/Select and helper text styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/BookingSection.tsx",
+          "operation": "modify",
+          "description": "Embed BookingForm and ensure section layout remains usable on small screens (no horizontal scrolling, clear labels, accessible tap targets)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Enforce 24-hour advance booking notice on the booking form with explicit error messaging.",
+      "acceptanceCriteria": [
+        "If preferred date/time is < 24 hours from now, user cannot submit and sees an error message",
+        "If preferred date/time is >= 24 hours, user can submit",
+        "Server-side validation also rejects bookings that violate the 24-hour rule"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/booking/BookingForm.tsx",
+          "operation": "modify",
+          "description": "Add client-side validation that blocks submit when Preferred Date & Time is less than 24 hours from the user’s current time; show an explicit English error explaining the 24-hour advance notice requirement; ensure validation re-checks on datetime changes."
+        },
+        {
+          "path": "frontend/src/components/booking/timeUtils.ts",
+          "operation": "create",
+          "description": "Add small utilities to parse/normalize the Preferred Date & Time input and compare against current time (including a 24-hour threshold) to keep BookingForm logic readable."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Submit bookings via backend using React Query with loading, success confirmation, and failure error state (no third-party integrations).",
+      "acceptanceCriteria": [
+        "Submitting the form calls the backend and shows loading state",
+        "On success: user sees a confirmation message and form resets or is clearly completed",
+        "On failure: user sees an error message and can retry"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSubmitBooking.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook that uses the existing useActor hook to call the backend capability for submitting a booking; expose loading/success/error state for the form."
+        },
+        {
+          "path": "frontend/src/components/booking/BookingForm.tsx",
+          "operation": "modify",
+          "description": "Integrate the React Query mutation to submit the booking; show a loading state on the submit button, a clear confirmation state/message on success (and reset/lock the form), and a readable error message on failure with a retry path. Use shadcn-ui Alert/Button components for status messaging. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/booking/backendMapping.ts",
+          "operation": "create",
+          "description": "Add a small mapping helper that adapts the required UI fields (Name, Phone, Address, Service Type, Preferred Date & Time) into the currently available backend submission parameters (as defined in frontend/src/backend.d.ts), including converting datetime to the backend Time bigint format."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add WhatsApp chat and Call Now buttons with editable contact values in one config location.",
+      "acceptanceCriteria": [
+        "WhatsApp button opens wa.me / WhatsApp deep link with a prefilled English message",
+        "Call Now button uses a tel: link",
+        "Phone/WhatsApp number is configured via a single constant/config location"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/config/contact.ts",
+          "operation": "create",
+          "description": "Centralize editable contact constants: phone number (for tel:) and WhatsApp number + prefilled English message requesting furniture installation in Mumbai."
+        },
+        {
+          "path": "frontend/src/components/ContactActions.tsx",
+          "operation": "create",
+          "description": "Create a reusable action cluster that renders Book Now / WhatsApp / Call Now using values from frontend/src/config/contact.ts and ensures links open correctly (wa.me deep link + tel:). Use shadcn-ui Button components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Use the shared ContactActions (or shared helpers) so the header WhatsApp/Call Now values come from the single config location. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Wire WhatsApp and Call Now actions above the fold via the shared ContactActions and ensure the prefilled WhatsApp message references Mumbai in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/BookingSection.tsx",
+          "operation": "modify",
+          "description": "Repeat WhatsApp and Call Now actions near the booking form using the shared ContactActions and the same single-source contact config. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add a Pricing section with starting prices in INR for each service and a clear pricing disclaimer.",
+      "acceptanceCriteria": [
+        "Pricing section is visible and includes “Starting from ₹…” style pricing for services",
+        "There is a clear disclaimer that final price may vary",
+        "Pricing is readable on mobile without horizontal scrolling"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/config/services.ts",
+          "operation": "modify",
+          "description": "Add/confirm starting price (INR) fields for each main service, kept alongside names/descriptions for reuse in the Pricing section."
+        },
+        {
+          "path": "frontend/src/components/sections/PricingSection.tsx",
+          "operation": "create",
+          "description": "Render a responsive pricing table/grid showing “Starting from ₹…” for each service and include a clear disclaimer that final pricing depends on job complexity and site conditions. Use shadcn-ui Card/Badge components for readable pricing UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire PricingSection into the landing-page flow near services/booking to support conversion."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add a responsive Customer Reviews section with at least 3 static testimonial cards (English, Mumbai-appropriate).",
+      "acceptanceCriteria": [
+        "At least 3 reviews are displayed",
+        "Each review shows a name and review text in English",
+        "Section layout is responsive and visually consistent with the site theme"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/ReviewsSection.tsx",
+          "operation": "create",
+          "description": "Create a Customer Reviews section with at least 3 static testimonial cards including reviewer name + short English review appropriate for Mumbai furniture installation customers. Use shadcn-ui Card components for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ReviewsSection into the page and ensure spacing/typography matches the global theme on mobile/tablet/desktop."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement SEO fundamentals for “Furniture Installation in Mumbai” with metadata, headings/copy, and LocalBusiness JSON-LD.",
+      "acceptanceCriteria": [
+        "Page <title> and meta description include the phrase “Furniture Installation in Mumbai” (or close variant)",
+        "H1/H2 headings and page content reference Mumbai and the main service offering",
+        "Structured data for a LocalBusiness is present (JSON-LD) with business name and area served (Mumbai)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update the HTML <title> and add a meta description including “Furniture Installation in Mumbai” (or close variant); add a JSON-LD LocalBusiness script containing business name (Roshan Furniture Installation), area served (Mumbai), and relevant service context."
+        },
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Ensure the primary H1/H2 hierarchy and above-the-fold copy include “Furniture Installation in Mumbai” (or close variant) and clear Mumbai, India references, while preserving the required CTA sentence exactly."
+        },
+        {
+          "path": "frontend/src/components/sections/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Add/adjust on-page copy around services to reinforce the Mumbai service area and key phrase usage naturally (English), keeping content readable and conversion-focused."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add required professional static images under public assets and use them in hero/services/testimonials without backend image routing.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced in the UI",
+        "Images are optimized for web display (reasonable dimensions, not enormous originals)",
+        "No backend endpoints are used to serve images"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Reference and display the hero image as a static asset: frontend/public/assets/generated/hero-installation.dim_1600x900.png. Ensure responsive rendering and good contrast with CTA content (no backend usage)."
+        },
+        {
+          "path": "frontend/src/components/sections/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Reference and display service images as static assets for relevant cards: frontend/public/assets/generated/service-wardrobe.dim_1024x1024.png and frontend/public/assets/generated/service-kitchen.dim_1024x1024.png (no backend usage)."
+        },
+        {
+          "path": "frontend/src/components/sections/ReviewsSection.tsx",
+          "operation": "modify",
+          "description": "Use a static supporting image in/near reviews for credibility/visual balance: frontend/public/assets/generated/gallery-finished-room.dim_1600x900.png (no backend usage)."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Add a simple brand mark using the static icon asset frontend/public/assets/generated/logo-mark.dim_512x512.png (no backend usage)."
+        }
+      ]
+    }
+  ]
+}

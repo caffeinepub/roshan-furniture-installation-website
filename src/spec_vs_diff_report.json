@@ -1,0 +1,100 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T16:27:19.365Z",
+  "summary": "Frontend landing page structure, sections (Hero/About/Services/Pricing/Reviews/Booking), contact CTAs, client-side validation (including 24-hour rule), and React Query mutation wiring are present. However, backend storage/persistence and API naming/fields do not fully match the booking requirements, SEO metadata/JSON-LD is not evidenced, required booking fields mismatch, and the diff appears to add/change files under paths declared immutable in the BuildRequest constraints.",
+  "missing_requirements": [
+    {
+      "id": "REQ-5",
+      "requirement": "Booking form must collect exactly: Name, Phone, Address, Service Type, Preferred Date & Time.",
+      "reason": "The frontend collects these fields, but the backend API it calls does not accept/store Address, and the API uses different field names (contactInfo/roomType/additionalRequests). This means the required Address field is not sent to or stored by the backend.",
+      "evidence": [
+        "frontend/src/components/booking/BookingForm.tsx",
+        "frontend/src/hooks/useSubmitBooking.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Backend must persist bookings (stable memory, not ephemeral-only) and expose createBooking + listBookings APIs for verification/testing.",
+      "reason": "Backend uses a non-stable in-memory List and does not use stable variables/structures. Also the list API is named getAllBookings (not listBookings), and the create API is submitBookingRequest (not createBooking). Additionally, bookingRequests is declared with `let` and `List` is immutable; `bookingRequests.add(newRequest);` is not assigned back, so storage may not actually update.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "SEO fundamentals: HTML title/meta description targeting “Furniture Installation in Mumbai” and LocalBusiness JSON-LD structured data with area served Mumbai.",
+      "reason": "No diff evidence of updates to HTML head (title/meta) or any JSON-LD injection. The React components include copy with the keyword, but structured data and head tags are not shown.",
+      "evidence": [
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Generated images must exist under frontend/public/assets/generated and be referenced in the UI (no backend image routing).",
+      "reason": "UI references the required asset paths, but the diff summary does not show the image files under frontend/public/assets/generated (some files are omitted due to limits), so existence cannot be verified from provided evidence.",
+      "evidence": [
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/components/sections/ServicesSection.tsx",
+        "frontend/src/components/layout/SiteHeader.tsx",
+        "frontend/src/components/sections/ReviewsSection.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Implemented/added Internet Identity provider and actor logic under paths declared immutable in constraints (useInternetIdentity.ts, useActor.ts, main.tsx).",
+      "reason": "BuildRequest constraints explicitly say not to edit any files under these immutable frontend paths, yet the diff shows these files as added/changed content.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "description": "Added social media icons/links (Facebook/Instagram/X) in footer using react-icons.",
+      "reason": "Social links/icons were not requested in requirements; this is extra scope.",
+      "evidence": [
+        "frontend/src/components/layout/SiteFooter.tsx"
+      ]
+    },
+    {
+      "description": "Marketing claim “Same-Day Service Available” in hero trust indicators.",
+      "reason": "Not requested and potentially conflicts with the strict 24-hour advance booking rule requirement (could mislead users).",
+      "evidence": [
+        "frontend/src/components/sections/HeroSection.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.73,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ContactActions.tsx",
+    "frontend/src/components/booking/BookingForm.tsx",
+    "frontend/src/components/booking/timeUtils.ts",
+    "frontend/src/components/layout/SiteFooter.tsx",
+    "frontend/src/components/layout/SiteHeader.tsx",
+    "frontend/src/components/sections/AboutSection.tsx",
+    "frontend/src/components/sections/BookingSection.tsx",
+    "frontend/src/components/sections/HeroSection.tsx",
+    "frontend/src/components/sections/PricingSection.tsx",
+    "frontend/src/components/sections/ReviewsSection.tsx",
+    "frontend/src/components/sections/ServicesSection.tsx",
+    "frontend/src/config/contact.ts",
+    "frontend/src/config/services.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useSubmitBooking.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
